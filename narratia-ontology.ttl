@@ -1,0 +1,65 @@
+@prefix : <https://w3id.org/narratia/ontology/> .
+@prefix narratia: <https://w3id.org/narratia/ontology/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@base <https://w3id.org/narratia/ontology/> .
+
+<https://w3id.org/narratia/ontology> a owl:Ontology ;
+    dct:creator [ schema:affiliation [ foaf:name "PSNC" ] ;
+                  rdfs:seeAlso <https://orcid.org/0000-0003-4289-4922> ;
+                  foaf:name "Raul Palma"
+                ] ;
+    # dct:contributor ... ;
+    # owl:imports ... ;
+    dct:description "The NARRATIA Ontology is the project-specific semantic model supporting semantic interoperability across NARRATIA pilots and components. It aims to reuse and align existing cultural heritage and narrative ontologies with ECCCH specifications, extending them where necessary to support generative storytelling and interactive cultural heritage experiences."@en ;
+    # dct:license ... ;
+    dct:title "NARRATIA Ontology"@en ;
+    rdfs:label "NARRATIA Ontology"@en ;
+    rdfs:comment "Main module of the NARRATIA Ontology."@en ;
+    owl:versionInfo "0.1.0" ;
+    foaf:maker [ foaf:homepage <https://narratia-eccch.eu/> ;
+                 foaf:name "NARRATIA project"
+               ] .
+
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+
+#################################################################
+#    Classes
+#################################################################
+
+
+#################################################################
+#    Alignments
+#################################################################
+
+
+#################################################################
+#    Individuals
+#################################################################
