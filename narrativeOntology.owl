@@ -1,0 +1,967 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
+    <Ontology rdf:about="https://dlnarratives.eu/ontology"/>
+    
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- https://dlnarratives.eu/ontology#after -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#after">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:comment>The subject is a temporal entity that occurs after the object. If a temporal entity T1 is after another temporal entity T2, then the beginning of T1 is after the end of T2. Equivalent to the OWL Time property after.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.w3.org/2006/time#after"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#before -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#before">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:comment>The subject is a temporal entity that occurs before the object. If a temporal entity T1 is before another temporal entity T2, then the end of T1 is before the beginning of T2. Thus, before can be considered to be basic to instants and derived for intervals. Equivalent to the OWL Time property before.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.w3.org/2006/time#before"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#carried_out_by -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#carried_out_by">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Activity"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Actor"/>
+        <rdfs:comment>This property relates an activity to the actor who carried it out. Equivalent to the CRM property P14 carried out by.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#causallyDependsOn -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#causallyDependsOn">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:comment>This property relates an event with another event that caused it.This property connects events that in normal discourse are predicatedto have a cause-effect relation, e.g. the eruption of the Vesuviuscaused the destruction of Pompeii.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#concluded_that -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#concluded_that">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Inference_Making"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Belief"/>
+        <rdfs:comment>Equivalent to CRMinf J2 concluded that.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crminf/J2_concluded_that"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#consists_of -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#consists_of">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Period"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Period"/>
+        <rdfs:comment>This property associates an instance of Period with another instance of Period. Equivalent to the CRM property P9 consists of.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P9_consists_of"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#defined_in -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#defined_in">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Place"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Reference_Space"/>
+        <rdfs:comment>This property associates an instance of Place with the instance of Reference Space it is defined in. Equivalent to the CRMgeo property Q5 defined in.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/Q5_defined_in"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#describes -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#describes">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Reference_Space"/>
+        <rdfs:comment>This property associates an instance of Spatial Coordinate Reference System with the instance of Reference Space for which it can be used to describe locations. Equivalent to the CRMgeo property Q7 describes.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/Q7_describes"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#hadParticipant -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hadParticipant">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#ActorWithRole"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#hasDefaultGeometry -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasDefaultGeometry">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Feature"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Geometry"/>
+        <rdfs:comment>The property links a spatial feature to its primary default geometry used for calculations. Equivalent to the GeoSPARQL property hasDefaultGeometry.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasDefaultGeometry"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasEntity -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasEntity">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This property relates an entity to his event.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasFabula -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasFabula">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Fabula"/>
+        <rdfs:comment>This property relates a narrative to its Fabula.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasGeometry -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasGeometry">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Feature"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Geometry"/>
+        <rdfs:comment>This property links a spatial feature to its spatial representation. Equivalent to the GeoSPARQL property hasGeometry.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasNarration -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasNarration">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Narration"/>
+        <rdfs:comment>This property relates a narrative with a narration.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasReference -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasReference">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:comment>This property relates a proposition with a reference fragment.For instance, the reference fragment &quot;Inferno II, 121&quot; +refers to a specific part of the work &quot;Divine Comedy&quot;.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasRole -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasRole">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#ActorWithRole"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Role"/>
+        <rdfs:comment>This property relates the class ActorWithRole with a role that represents.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasSource -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasSource">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Information_Object"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Observable_Entity"/>
+        <rdfs:comment>This property directly relates a proposition with an observable entity.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasSubject -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasSubject">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#ActorWithRole"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Actor"/>
+        <rdfs:comment>This property relates the class ActorWithRole with the class E39 Actor.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasText -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasText">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:comment>This property relates a narrative to the text that expresses it.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasTextFragment -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasTextFragment">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:comment>This property relates a proposition with a text fragment.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasTime -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#hasTime">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:comment>This property supports the association of a temporal entity (instant or interval) to an event. Equivalent to the OWL Time property hasTime.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.w3.org/2006/time#hasTime"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#has_created -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#has_created">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Creation"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Conceptual_Object"/>
+        <rdfs:comment>This property relates a creation activity of an actor to a conceptual object. Equivalent to the CRM property P94 has created.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P94_has_created"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#has_preferred_identifier -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#has_preferred_identifier">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Identifier"/>
+        <rdfs:comment>This property relates an entity to its preferred identifier. Equivalent to the CRM property P48 has preferred identifier.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P48_has_preferred_identifier"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#has_type -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#has_type">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Type"/>
+        <rdfs:comment>This property allows sub-typing of entities –a form of specialisation – through the use of a terminological hierarchy, or thesaurus. Equivalent to CRM P2 has type.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P2_has_type"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#holdsBelief -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#holdsBelief">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Actor"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Belief"/>
+        <rdfs:comment>This property relates an actor to the belief held by him/her/they.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#instantEquals -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#instantEquals">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:comment>This property relates an instant with another instant that is equal to it. This is needed to match uncertain instants that are inferred to be the same by the reasoner.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#isAboutCountry -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#isAboutCountry">
+        <rdfs:subPropertyOf rdf:resource="https://dlnarratives.eu/ontology#is_about"/>
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Place"/>
+        <rdfs:comment>This property relates a narrative with a country.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#isAboutLAU -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#isAboutLAU">
+        <rdfs:subPropertyOf rdf:resource="https://dlnarratives.eu/ontology#is_about"/>
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This property relates a narrative with a Local Administrative Unite (LAU). LAU are the building blocks of the NUTS (nomenclature of territorial units for statistics) and statistical regions, comprising the municipalities and communes of the European Statistical System (ESS).</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#isEntityOf -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#isEntityOf">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:comment>This property relates an event to his entity.</rdfs:comment>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#isPresentedBefore -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#isPresentedBefore">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:comment>This property relates an event to another event presented before.</rdfs:comment>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#is_about -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#is_about">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Propositional_Object"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This property documents that an instance of Propositional Object has as subject an instance of Entity. Equivalent to the CRM property P129 is about.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P129_is_about"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#is_composed_of -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#is_composed_of">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:comment>This property relates an entity to the entities it is composed of. Equivalent to the CRM property P106 is composed of.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#is_expressed_in_terms_of -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#is_expressed_in_terms_of">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Space_Primitive"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System"/>
+        <rdfs:comment>This property defines the coordinate reference system in terms of which a Space Primitive is formulated. Equivalent to the CRMgeo Q9 is expressed in terms of.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/Q9_is_expressed_in_terms_of"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#is_identified_by -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#is_identified_by">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Appellation"/>
+        <rdfs:comment>This property relates an entity to its identifier. Equivalent to the CRM property P1 is identified by.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#observed -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#observed">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Observation"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Observable_Entity"/>
+        <rdfs:comment>This property associates an instance of Observation with an instance of Observable Entity that was observed. Equivalent to the CRMsci property O8 observed.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crmsci/O8_observed"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#observed_value -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#observed_value">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Observation"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Proposition_Set"/>
+        <rdfs:comment>This property associates a value assigned to an entity observed by Observation. Equivalent to the CRMsci property O16 observed value.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crmsci/O16_observed_value"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#occurred_in_the_presence_of -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#occurred_in_the_presence_of">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Persistent_Item"/>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P12_occurred_in_the_presence_of"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#partOfNarrative -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#partOfNarrative">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:comment>This property relates an event to the narrative that contains it.</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#propObject -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#propObject">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Proposition"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This property relates a proposition to its object (an entity).</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#propPredicate -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#propPredicate">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Proposition"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+        <rdfs:comment>This property relates a proposition to its predicate (a property).</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#propSubject -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#propSubject">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Proposition"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:comment>This property relates a proposition to its subject (an event).</rdfs:comment>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#refers_to -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#refers_to">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Propositional_Object"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This property relates an entity to another entity it refers to. Equivalent to the CRM property P67 refers to.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P67_refers_to"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#that -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#that">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Belief"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Proposition_Set"/>
+        <rdfs:comment>This property associates an instance of Proposition Set with the instance of Belief that holds an opinion about it. Equivalent to CRMinf J4_that.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crminf/J4_that"/>
+    </ObjectProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#took_place_at -->
+
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#took_place_at">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Period"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Place"/>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at"/>
+    </ObjectProperty>
+
+    <!-- https://dlnarratives.eu/ontology#was_premise_for -->
+
+    <ObjectProperty rdf:about="https://dlnarratives.eu/ontology#was_premise_for">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Belief"/>
+        <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Inference_Making"/>
+        <rdfs:comment>This property associates an instance of Conviction with the instance of Inference Making that used it as a premise. Equivalent to CRMinf J1 used as premise (was premise for)</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crminf/J1_was_premise_for"/>
+    </ObjectProperty>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <DatatypeProperty rdf:about="https://dlnarratives.eu/ontology#asWKT">
+        <rdfs:subPropertyOf rdf:resource="https://dlnarratives.eu/ontology#hasSerialization"/>
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Geometry"/>
+        <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#wktLiteral"/>
+        <rdfs:comment>The property is defined to link a Geometry with its WKT serialization. Equivalent to GeoSPARQL property asWKT.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.opengis.net/ont/geosparql#asWKT"/>
+    </DatatypeProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasDescription -->
+
+
+    <DatatypeProperty rdf:about="https://dlnarratives.eu/ontology#hasDescription">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>This property links an event to a textual description (a string).</rdfs:comment>
+    </DatatypeProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#hasSerialization -->
+
+
+    <DatatypeProperty rdf:about="https://dlnarratives.eu/ontology#hasSerialization">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Geometry"/>
+        <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#wktLiteral"/>
+        <rdfs:comment>This property link a Geometry object with its text-based serialization. Equivalent to GeoSPARQL property hasSerialization.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasSerialization"/>
+    </DatatypeProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#has_note -->
+
+
+    <DatatypeProperty rdf:about="https://dlnarratives.eu/ontology#has_note">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>This property relates an entity to a note about it. Equivalent to the CRM property P3 has note.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/cidoc-crm/P3_has_note"/>
+    </DatatypeProperty>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#inXSDDate -->
+
+
+    <DatatypeProperty rdf:about="https://dlnarratives.eu/ontology#inXSDDate">
+        <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Instant"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment>Position of an instant, expressed using xsd:dateTime. Equivalent to OWL Time property inXSDDate.</rdfs:comment>
+            <equivalentProperty rdf:resource="http://www.w3.org/2006/time#inXSDDate"/>
+    </DatatypeProperty>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- https://dlnarratives.eu/ontology#Activity -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Activity">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Event"/>
+        <rdfs:comment>This class represents actions intentionally carried out by instances of the class Actor. Equivalent to the CRM class E7 Activity.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E7_Activity"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Actor -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Actor">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Persistent_Item"/>
+        <rdfs:comment>This class represents people, either individually or in groups, who have the potential to perform intentional action. Equivalent to the CRM class E39 Actor.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E39_Actor"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#ActorWithRole -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#ActorWithRole">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>To assign a role to an actor, this reification class was introduced. Through the property hadParticipant an event is related with this class. ActorWithRole is related with the class Actor through the property hasSubject and to a literal that represents the role through the property hasRole.</rdfs:comment>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Appellation -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Appellation">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        <rdfs:comment>This class encompasses individual signs, whether meaningful or not, and combinations of signs organised according to a defined syntax, which serve or may serve to refer to and identify a particular instance of a class within a given context. Equivalent to the CRM class E41 Appellation.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E41_Appellation"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Belief -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Belief">
+        <rdfs:comment>This class represents a belief. Equivalent to the CRMinf class I2 Belief.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crminf/I2_Belief"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Biography -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Biography">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Narrative"/>
+        <rdfs:comment>This class represents a biographical narrative.</rdfs:comment>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Conceptual_Object -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Conceptual_Object">
+        <rdfs:comment>This class represents non-material products of our minds and other human produced data that have become objects of a discourse about their identity, circumstances of creation, or historical implication. Equivalent to the CRM class E28 Conceptual Object.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E28_Conceptual_Object"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Creation -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Creation">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Activity"/>
+        <rdfs:comment>This class represents a creation event. Equivalent to the CRM class E65 Creation.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E65_Creation"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Entity -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Entity">
+        <rdfs:comment>This class represents an entity. Equivalent to the CRM class E1 CRM Entity.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E1_CRM_Entity"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Event -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Event">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Observable_Entity"/>
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Period"/>
+        
+        <rdfs:comment>This class comprises distinct, delimited and coherent processes and interactions of a material
+nature, in cultural, social or physical systems. Equivalent to the CRM class E5 Event. 
+Events are observable entities according to CRMsci.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E5_Event"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Fabula -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Fabula">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Period"/>
+        <rdfs:comment>This class represents the fabula of a narrative, i.e. the sequence of events in chronological order.</rdfs:comment>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Feature -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Feature">
+        <rdfs:comment>This class represents any real-world entity or phenomenon with a spatial location. Equivalent to the GeoSPARQL class Feature.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Geometric_Place_Expression -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Geometric_Place_Expression">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Geometry"/>
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Information_Object"/>
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Space_Primitive"/>
+        
+        <rdfs:comment>This class comprises definitions of places by quantitative expressions. Equivalent to the CRMgeo class SP5_Geometric_Place_Expression.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP5_Geometric_Place_Expression"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Geometry -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Geometry">
+        <rdfs:comment>The Geometry class is based on the specifications in ISO 19107 (ISO 2003) and in particular of the GM_Object. GM_Object is the root class of the geometric object taxonomy and supports interfaces common to all geographically referenced geometric objects. Equivalent to the GeoSPARQL class Geometry.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Identifier -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Identifier">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Appellation"/>
+        <rdfs:comment>This class comprises strings or codes assigned to instances of E1 CRM Entity in order to identify them uniquely and permanently within the context of one or more organisations. Equivalent to CRM class E42 Identifier.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E42_Identifier"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Inference_Making -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Inference_Making">
+        <rdfs:comment>This class comprises the action of making honest propositions and statements about particular states of affairs in reality or possible realities, or categorical descriptions of reality by using inferences from other statements based on hypotheses and any form of formal or informal logic. It includes evaluations, calculations, and interpretations, based on mathematical formulations and propositions. Equivalent to the CRMinf class I5 Inference Making.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crminf/I5_Inference_Making"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Information_Object -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Information_Object">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Propositional_Object"/>
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Symbolic_Object"/>
+        
+        <rdfs:comment>This class comprises identifiable immaterial items, such as poems, jokes, data sets, images, texts, multimedia objects, procedural prescriptions, computer program code, algorithm or mathematical formulae, that have an objectively recognizable structure and are documented as single units. Equivalent to the CRM class E73 Information Object</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Instant -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Instant">
+        <rdfs:comment>This class represents a time instant. Equivalent to the class time:Instant</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.w3.org/2006/time#Instant"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Narration -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Narration">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Work"/>
+        <rdfs:comment>This class represents the narration of a narrative, i.e. a work that tells the events of the narrative through some form of media (text, video, audio, etc.).</rdfs:comment>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Narrative -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Narrative">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Information_Object"/>
+        <rdfs:comment>An account of connected events organised through temporal, causal or thematic relationships to convey a coherent story.</rdfs:comment>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Observable_Entity -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Observable_Entity">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This class represents an entity that can be observed by measurement or detection devices or by human sensory impression including when enhanced by tools. Equivalent to the CRMsci S15 Observable Entity.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crmsci/S15_Observable_Entity"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Observation -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Observation">
+        <rdfs:comment>This class comprises activity of gaining scientific knowledge about particular states of physical reality through empirical evidence, experiments and measurements. Equivalent to the CRMsci S4 Observation</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crmsci/S4_Observation"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Period -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Period">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Spacetime_Volume"/>
+        
+        
+        <rdfs:comment>Periods are spacetime volumes.</rdfs:comment>
+        <rdfs:comment>This class comprises sets of coherent phenomena or cultural manifestations occurring in time and space. Equivalent to the CRM class E4 Period.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E4_Period"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Persistent_Item -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Persistent_Item">
+        <rdfs:comment>This class comprises items that have persistent characteristics of structural nature substantially related to their identity and their integrity, sometimes known as “endurants” in philosophy. Equivalent to the CRM class E77 Persistent Item.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E77_Persistent_Item"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Person -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Person">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Actor"/>
+        <rdfs:comment>This class represents a person. Equivalent to the CRM class E21 Person.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E21_Person"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Phenomenal_Place -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Phenomenal_Place">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Feature"/>
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Place"/>
+        
+        <rdfs:comment>This class comprises instances of Place whose extent and position is defined by the spatial projection of the spatiotemporal extent of a real world phenomenon that can be observed or measured. This class is equivalent to the CRMgeo class SP2_Phenomenal_Place.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP2_Phenomenal_Place"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Physical_Thing -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Physical_Thing">
+        <rdfs:comment>This class comprises all persistent physical items with a relatively stable form, human-made or natural. Equivalent to the CRM class E18 Physical Thing.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Place -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Place">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This class represents a place. Equivalent to the CRM class E53 Place.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E53_Place"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Proposition -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Proposition">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This class represents a proposition endowed with a subject, predicate, and object.</rdfs:comment>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Proposition_Set -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Proposition_Set">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Propositional_Object"/>
+        <rdfs:comment>This class comprises the sets of formal, binary propositions that an I2 Belief is held about. It could be implemented as a named graph, a spreadsheet or any other structured dataset. Equivalent to the CRMinf class I4 Proposition Set.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crminf/I4_Proposition_Set"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Propositional_Object -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Propositional_Object">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Conceptual_Object"/>
+        <rdfs:comment>This class comprises immaterial items, including but not limited to stories, plots, procedural prescriptions, algorithms, laws of physics or images that are, or represent in some sense, sets of propositions about real or imaginary things and that are documented as single units or serve as topic of discourse. Equivalent to the CRM class E89 Propositional Object.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E89_Propositional_Object"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Reference_Space -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Reference_Space">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This class comprises the (typically Euclidian) Space that is at rest in relation to an instance of Physical Thing and extends infinitely beyond it. Equivalent to the CRMgeo class SP3 Reference Space.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP3_Reference_Space"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Role -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Role">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Type"/>
+        <rdfs:comment>This class represents a role of an instance of ActorWithRole in the event.</rdfs:comment>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Space_Primitive -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Space_Primitive">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Appellation"/>
+        <rdfs:comment>This class comprises instances of E59 Primitive Value for space that should be implemented with appropriate validation, precision and references to spatial coordinate systems to express geometries on or relative to Earth, or on any other stable constellations of matter, relevant to cultural and scientific documentation. Equivalent to the CRM class E94 Space primitive.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E94_Space_Primitive"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Spacetime_Volume -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Spacetime_Volume">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
+        <rdfs:comment>This class represents four-dimensional, possibly fuzzy point sets (volumes) in physical spacetime, regardless of their geometric form. Equivalent to CRM E92 Spacetime Volume.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E92_Spacetime_Volume"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System">
+        <rdfs:comment>This class comprises systems that are used to describe locations in a SP3 Reference Space. This class is equivalent to the CRMgeo class SP4_Spatial_Coordinate_Reference_System.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP4_Spatial_Coordinate_Reference_System"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Symbolic_Object -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Symbolic_Object">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Conceptual_Object"/>
+        <rdfs:comment>This class comprises identifiable symbols and any aggregation of symbols, such as characters, identifiers, traffic signs, emblems, texts, data sets, images, musical scores, multimedia objects, computer program code, or mathematical formulae that have an objectively recognizable structure and that are documented as single units. Equivalent to the CRM class E90 Symbolic Object.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Type -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Type">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Conceptual_Object"/>
+        <rdfs:comment>This class comprises concepts denoted by terms from thesauri and controlled vocabularies used to characterize and classify instances of classes. Equivalent to the CRM class E55 Type.</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E55_Type"/>
+    </Class>
+    
+
+
+    <!-- https://dlnarratives.eu/ontology#Visual_Item -->
+
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Visual_Item">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Information_Object"/>
+        
+        <rdfs:comment>This class comprises the intellectual or conceptual aspects of recognisable marks and images. Equivalent to the CRM class E36 Visual Item</rdfs:comment>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E36_Visual_Item"/>
+    </Class>
+
+    <!-- https://dlnarratives.eu/ontology#Work -->
+
+    <Class rdf:about="https://dlnarratives.eu/ontology#Work">
+        <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Propositional_Object"/>
+        <rdfs:comment>This class represents a work supporting Narration. Equivalent to LRMoo class F1  Work.</rdfs:comment>
+            <equivalentClass rdf:resource="http://iflastandards.info/ns/lrm/lrmoo/F1_Work"/>
+    </Class>
+
+
+
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.19.2021-07-31T19:16:32Z) https://github.com/owlcs/owlapi/ -->
+
+
