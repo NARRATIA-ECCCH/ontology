@@ -85,7 +85,7 @@
         <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Place"/>
         <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Reference_Space"/>
         <rdfs:comment>This property associates an instance of Place with the instance of Reference Space it is defined in. Equivalent to the CRMgeo property Q5 defined in.</rdfs:comment>
-            <equivalentProperty rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/Q5_defined_in"/>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/Q5_defined_in"/>
     </ObjectProperty>
     
 
@@ -97,7 +97,7 @@
         <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System"/>
         <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Reference_Space"/>
         <rdfs:comment>This property associates an instance of Spatial Coordinate Reference System with the instance of Reference Space for which it can be used to describe locations. Equivalent to the CRMgeo property Q7 describes.</rdfs:comment>
-            <equivalentProperty rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/Q7_describes"/>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/Q7_describes"/>
     </ObjectProperty>
 
     <!-- https://dlnarratives.eu/ontology#hadParticipant -->
@@ -361,7 +361,7 @@
         <rdfs:domain rdf:resource="https://dlnarratives.eu/ontology#Space_Primitive"/>
         <rdfs:range rdf:resource="https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System"/>
         <rdfs:comment>This property defines the coordinate reference system in terms of which a Space Primitive is formulated. Equivalent to the CRMgeo Q9 is expressed in terms of.</rdfs:comment>
-            <equivalentProperty rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/Q9_is_expressed_in_terms_of"/>
+            <equivalentProperty rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/Q9_is_expressed_in_terms_of"/>
     </ObjectProperty>
     
 
@@ -689,7 +689,7 @@ Events are observable entities according to CRMsci.</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Space_Primitive"/>
         
         <rdfs:comment>This class comprises definitions of places by quantitative expressions. Equivalent to the CRMgeo class SP5_Geometric_Place_Expression.</rdfs:comment>
-            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP5_Geometric_Place_Expression"/>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/SP5_Geometric_Place_Expression"/>
     </Class>
     
 
@@ -820,7 +820,7 @@ Events are observable entities according to CRMsci.</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Place"/>
         
         <rdfs:comment>This class comprises instances of Place whose extent and position is defined by the spatial projection of the spatiotemporal extent of a real world phenomenon that can be observed or measured. This class is equivalent to the CRMgeo class SP2_Phenomenal_Place.</rdfs:comment>
-            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP2_Phenomenal_Place"/>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/SP2_Phenomenal_Place"/>
     </Class>
 
     <!-- https://dlnarratives.eu/ontology#Physical_Thing -->
@@ -878,7 +878,7 @@ Events are observable entities according to CRMsci.</rdfs:comment>
     <Class rdf:about="https://dlnarratives.eu/ontology#Reference_Space">
         <rdfs:subClassOf rdf:resource="https://dlnarratives.eu/ontology#Entity"/>
         <rdfs:comment>This class comprises the (typically Euclidian) Space that is at rest in relation to an instance of Physical Thing and extends infinitely beyond it. Equivalent to the CRMgeo class SP3 Reference Space.</rdfs:comment>
-            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP3_Reference_Space"/>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/SP3_Reference_Space"/>
     </Class>
 
     <!-- https://dlnarratives.eu/ontology#Role -->
@@ -914,7 +914,7 @@ Events are observable entities according to CRMsci.</rdfs:comment>
 
     <Class rdf:about="https://dlnarratives.eu/ontology#Spatial_Coordinate_Reference_System">
         <rdfs:comment>This class comprises systems that are used to describe locations in a SP3 Reference Space. This class is equivalent to the CRMgeo class SP4_Spatial_Coordinate_Reference_System.</rdfs:comment>
-            <equivalentClass rdf:resource="http://www.ics.forth.gr/isl/CRMgeo/SP4_Spatial_Coordinate_Reference_System"/>
+            <equivalentClass rdf:resource="http://www.cidoc-crm.org/extensions/crmgeo/SP4_Spatial_Coordinate_Reference_System"/>
     </Class>
     
 
