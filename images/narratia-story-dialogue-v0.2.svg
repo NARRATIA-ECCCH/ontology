@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1950" height="700" viewBox="0 0 1950 700" role="img" aria-labelledby="title">
+<title id="title">NARRATIA — Dialogue and speech</title>
+<defs>
+<marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#255278"/></marker>
+<marker id="inherit" markerWidth="17" markerHeight="17" refX="16" refY="8.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 8.5 L1 16 Z" fill="#fff" stroke="#61758b" stroke-width="1.7"/></marker><style>
+text{font-family:DejaVu Sans,Arial,sans-serif}.class{font-size:21px;font-weight:600;fill:#16344c}.eq{font-size:14px;fill:#3d5d68}.edgeLabel{font-size:18px;font-weight:500;fill:#255278;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}.edge{fill:none;stroke:#255278;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.inherit{fill:none;stroke:#61758b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.note{font-size:17px;fill:#344e62}.section{font-size:18px;font-weight:600;fill:#61758b;letter-spacing:1px}</style>
+</defs>
+<rect width="1950" height="700" fill="#ffffff"/>
+<rect x="22" y="20" width="1906" height="65" rx="14" fill="#183c60"/>
+<text x="50" y="62" fill="white" font-size="29" font-weight="700">NARRATIA · Story model</text>
+<text x="502" y="62" fill="#dbeaf6" font-size="24">Dialogue and speech</text>
+<text x="1900" y="60" fill="#dbeaf6" text-anchor="end" font-size="16">v0.2</text>
+<path class="inherit" d="M698 360 V220" marker-end="url(#inherit)"/>
+<path class="inherit" d="M1165 360 V270 H1060 V220" marker-end="url(#inherit)"/>
+<path class="edge" d="M410 403 H560" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="485" y="348" text-anchor="middle">narratia:hasDialogue</text>
+<path class="edge" d="M835 403 H1010" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="922" y="348" text-anchor="middle">narratia:hasDialogueTurn</text>
+<path class="edge" d="M1320 384 H1590" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1455" y="370" text-anchor="middle">narratia:hasSpeaker</text>
+<path class="edge" d="M1320 425 H1590" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1455" y="450" text-anchor="middle">narratia:hasAddressee</text>
+<rect x="650" y="140" width="510" height="80" rx="15" fill="#e9f6ec" stroke="#5a9875" stroke-width="2.2"/><text class="class" style="font-size:21px" x="905.0" y="187.0" text-anchor="middle">crm:E33_Linguistic_Object</text>
+<rect x="70" y="360" width="340" height="86" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:20px" x="240.0" y="398.0" text-anchor="middle">narratia:NarrativeUnit</text>
+<text class="eq" x="240.0" y="424.0" text-anchor="middle">subClassOf crm:E73_Information_Object</text>
+<rect x="560" y="360" width="275" height="86" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="697.5" y="410.0" text-anchor="middle">narratia:Dialogue</text>
+<rect x="1010" y="360" width="310" height="86" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1165.0" y="410.0" text-anchor="middle">narratia:DialogueTurn</text>
+<rect x="1590" y="360" width="310" height="86" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:20px" x="1745.0" y="398.0" text-anchor="middle">narratia:Character</text>
+<text class="eq" x="1745.0" y="424.0" text-anchor="middle">subClassOf crm:E28_Conceptual_Object</text>
+<line x1="30" y1="576" x2="1920" y2="576" stroke="#d6e0e8" stroke-width="1.5"/>
+<rect x="40" y="591" width="30" height="22" rx="5" fill="#fff0df" stroke="#b67436" stroke-width="2"/><text class="note" x="83" y="608">NARRATIA</text>
+<rect x="245" y="591" width="30" height="22" rx="5" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2"/><text class="note" x="288" y="608">Narrative Ontology</text>
+<rect x="540" y="591" width="30" height="22" rx="5" fill="#e9f6ec" stroke="#5a9875" stroke-width="2"/><text class="note" x="583" y="608">CRM / extensions</text>
+<path class="edge" d="M 800 602 H 860" marker-end="url(#arrow)"/><text class="note" x="872" y="608">Object property</text><path class="inherit" d="M 1080 602 H 1140" marker-end="url(#inherit)"/><text class="note" x="1152" y="608">rdfs:subClassOf</text>
+<text class="note" x="40" y="646">Dialogue and DialogueTurn are linguistic objects. Speaker and addressee are narrative characters, potentially different individuals of the same class.</text>
+</svg>

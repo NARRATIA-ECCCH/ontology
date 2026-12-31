@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1380" viewBox="0 0 2200 1380" role="img" aria-labelledby="title">
+<title id="title">NARRATIA — Characters and qualified roles</title>
+<defs>
+<marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#255278"/></marker>
+<marker id="inherit" markerWidth="17" markerHeight="17" refX="16" refY="8.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 8.5 L1 16 Z" fill="#fff" stroke="#61758b" stroke-width="1.7"/></marker><style>
+text{font-family:DejaVu Sans,Arial,sans-serif}.class{font-size:21px;font-weight:600;fill:#16344c}.eq{font-size:14px;fill:#3d5d68}.edgeLabel{font-size:18px;font-weight:500;fill:#255278;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}.edge{fill:none;stroke:#255278;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.inherit{fill:none;stroke:#61758b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.note{font-size:17px;fill:#344e62}.section{font-size:18px;font-weight:600;fill:#61758b;letter-spacing:1px}</style>
+</defs>
+<rect width="2200" height="1380" fill="#ffffff"/>
+<rect x="22" y="20" width="2156" height="65" rx="14" fill="#183c60"/>
+<text x="50" y="62" fill="white" font-size="29" font-weight="700">NARRATIA · Story model</text>
+<text x="502" y="62" fill="#dbeaf6" font-size="24">Characters and qualified roles</text>
+<text x="2150" y="60" fill="#dbeaf6" text-anchor="end" font-size="16">v0.2</text>
+<text class="section" x="50" y="119">HISTORICAL PARTICIPATION</text>
+<text class="section" x="50" y="270">NARRATIVE PARTICIPATION</text>
+<path class="edge" d="M345 188 H570" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="457" y="175" text-anchor="middle">nont:hadParticipant</text>
+<path class="edge" d="M870 188 H1190" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1030" y="175" text-anchor="middle">nont:hasSubject</text>
+<path class="edge" d="M720 150 V126 H1935 V150" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1325" y="117" text-anchor="middle">nont:hasRole</text>
+<path class="edge" d="M355 440 H565" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="460" y="387" text-anchor="middle">narratia:hasCharacterParticipation</text>
+<path class="edge" d="M900 440 H1190" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1045" y="424" text-anchor="middle">narratia:hasCharacterSubject</text>
+<path class="edge" d="M220 400 V300 H1295 V400" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="756" y="286" text-anchor="middle">narratia:hasCharacter</text>
+<path class="edge" d="M1365 400 V226" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1381" y="322" text-anchor="start">narratia:represents</text>
+<path class="edge" d="M1500 440 H1800" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1650" y="424" text-anchor="middle">narratia:hasGoal</text>
+<path class="edge" d="M650 482 V570 H250 V695" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="440" y="557" text-anchor="middle">narratia:hasNarrativeRole</text>
+<path class="edge" d="M810 482 V635 H750 V695" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="790" y="600" text-anchor="end">narratia:hasCulturalRole</text>
+<path class="inherit" d="M250 777 V870 H750 V777"/>
+<path class="inherit" d="M500 870 V930" marker-end="url(#inherit)"/>
+<path class="edge" d="M1255 482 V695" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1240" y="660" text-anchor="end">narratia:hasCharacterRelationship</text>
+<path class="edge" d="M1435 695 V482" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1450" y="650" text-anchor="start">narratia:hasRelatedCharacter</text>
+<path class="edge" d="M1500 465 H1685 V555 H1965 V695" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1830" y="542" text-anchor="middle">narratia:hasAvatar</text>
+<path class="inherit" d="M1280 930 V865 H1895 V930"/>
+<path class="inherit" d="M1280 865 H925 V466 H1190" marker-end="url(#inherit)"/>
+<path class="inherit" d="M1280 1100 V1012" marker-end="url(#inherit)"/>
+<rect x="85" y="150" width="260" height="76" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/><text class="class" style="font-size:21px" x="215.0" y="183.0" text-anchor="middle">nont:Event</text>
+<text class="eq" x="215.0" y="209.0" text-anchor="middle">= crm:E5_Event</text>
+<rect x="570" y="150" width="300" height="76" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/><text class="class" style="font-size:21px" x="720.0" y="195.0" text-anchor="middle">nont:ActorWithRole</text>
+<rect x="1190" y="150" width="310" height="76" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1345.0" y="183.0" text-anchor="middle">nont:Actor</text>
+<text class="eq" x="1345.0" y="209.0" text-anchor="middle">= crm:E39_Actor</text>
+<rect x="1780" y="150" width="310" height="76" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1935.0" y="183.0" text-anchor="middle">nont:Role</text>
+<text class="eq" x="1935.0" y="209.0" text-anchor="middle">subClassOf nont:Type</text>
+<rect x="85" y="400" width="270" height="82" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/><text class="class" style="font-size:21px" x="220.0" y="448.0" text-anchor="middle">nont:Narrative</text>
+<rect x="565" y="400" width="335" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:20px" x="732.5" y="436.0" text-anchor="middle">narratia:CharacterWithRole</text>
+<text class="eq" x="732.5" y="462.0" text-anchor="middle">subClassOf crm:E1_CRM_Entity</text>
+<rect x="1190" y="400" width="310" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:20px" x="1345.0" y="436.0" text-anchor="middle">narratia:Character</text>
+<text class="eq" x="1345.0" y="462.0" text-anchor="middle">subClassOf crm:E28_Conceptual_Object</text>
+<rect x="1800" y="400" width="320" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:20px" x="1960.0" y="436.0" text-anchor="middle">narratia:CharacterGoal</text>
+<text class="eq" x="1960.0" y="462.0" text-anchor="middle">subClassOf crm:E89_Propositional_Object</text>
+<rect x="85" y="695" width="330" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="250.0" y="743.0" text-anchor="middle">narratia:NarrativeRole</text>
+<rect x="585" y="695" width="330" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="750.0" y="743.0" text-anchor="middle">narratia:CulturalRole</text>
+<rect x="335" y="930" width="330" height="82" rx="15" fill="#e9f6ec" stroke="#5a9875" stroke-width="2.2"/><text class="class" style="font-size:21px" x="500.0" y="966.0" text-anchor="middle">crm:E55_Type</text>
+<text class="eq" x="500.0" y="992.0" text-anchor="middle">= nont:Type</text>
+<rect x="1150" y="695" width="390" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:20px" x="1345.0" y="731.0" text-anchor="middle">narratia:CharacterRelationship</text>
+<text class="eq" x="1345.0" y="757.0" text-anchor="middle">subClassOf crm:E89_Propositional_Object</text>
+<rect x="1790" y="695" width="350" height="82" rx="15" fill="#e9f6ec" stroke="#5a9875" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1965.0" y="743.0" text-anchor="middle">crmdig:D1_Digital_Object</text>
+<rect x="1085" y="930" width="390" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1280.0" y="978.0" text-anchor="middle">narratia:HistoricalCharacter</text>
+<rect x="1700" y="930" width="390" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1895.0" y="978.0" text-anchor="middle">narratia:FictionalCharacter</text>
+<rect x="1020" y="1100" width="520" height="82" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/><text class="class" style="font-size:21px" x="1280.0" y="1148.0" text-anchor="middle">narratia:FictionalisedHistoricalCharacter</text>
+<line x1="30" y1="1200" x2="2170" y2="1200" stroke="#d6e0e8" stroke-width="1.5"/>
+<rect x="40" y="1215" width="30" height="22" rx="5" fill="#fff0df" stroke="#b67436" stroke-width="2"/><text class="note" x="83" y="1232">NARRATIA</text>
+<rect x="245" y="1215" width="30" height="22" rx="5" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2"/><text class="note" x="288" y="1232">Narrative Ontology</text>
+<rect x="540" y="1215" width="30" height="22" rx="5" fill="#e9f6ec" stroke="#5a9875" stroke-width="2"/><text class="note" x="583" y="1232">CRM / extensions</text>
+<path class="edge" d="M 800 1226 H 860" marker-end="url(#arrow)"/><text class="note" x="872" y="1232">Object property</text><path class="inherit" d="M 1080 1226 H 1140" marker-end="url(#inherit)"/><text class="note" x="1152" y="1232">rdfs:subClassOf</text>
+<text class="note" x="40" y="1270">The dashed hasCharacter arrow is the property-chain shortcut. Narrative, NarrativeTemplate, NarrativeUnit and StoryEvent may all provide the participation context.</text>
+<text class="note" x="40" y="1298">Role concepts may be shared between nont:Role and narratia:CulturalRole through contextual use; the classes are not equivalent.</text>
+<text class="note" x="40" y="1326">Character is a narrative persona; Actor is an actual person or group. A character’s motivation or avatar does not assert facts about the represented actor.</text>
+</svg>

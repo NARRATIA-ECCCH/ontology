@@ -1,0 +1,1118 @@
+@prefix : <https://w3id.org/narratia/ontology/> .
+@prefix narratia: <https://w3id.org/narratia/ontology/> .
+@prefix hdto: <http://ontology.culturalheritagecloud.eu/hdto/> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix crminf: <http://www.cidoc-crm.org/extensions/crminf/> .
+@prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix nont: <https://dlnarratives.eu/ontology#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#>.
+@prefix crmgeo: <http://www.cidoc-crm.org/extensions/crmgeo/> .
+@prefix lrmoo: <http://iflastandards.info/ns/lrm/lrmoo/> .
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@base <https://w3id.org/narratia/ontology/> .
+
+<https://w3id.org/narratia/ontology> a owl:Ontology ;
+    dct:creator [ schema:affiliation [ foaf:name "PSNC" ] ;
+                  rdfs:seeAlso <https://orcid.org/0000-0003-4289-4922> ;
+                  foaf:name "Raul Palma"
+                ] ;    
+    # dct:contributor ... ;
+    owl:imports <https://raw.githubusercontent.com/NARRATIA-ECCCH/ontology/refs/heads/main/narrativeOntology.owl>, <http://ontology.culturalheritagecloud.eu/hdto/1.1/> ;
+    dct:description "The NARRATIA Ontology is the project-specific semantic model supporting semantic interoperability across NARRATIA pilots and components. It aims to reuse and align existing cultural heritage and narrative ontologies with ECCCH specifications, extending them where necessary to support generative storytelling and interactive cultural heritage experiences."@en ;
+    dct:license <http://creativecommons.org/licenses/by/4.0> ;
+    dct:title "NARRATIA Ontology"@en ;
+    rdfs:label "NARRATIA Ontology"@en ;
+    rdfs:comment "Main module of the NARRATIA Ontology."@en ;
+    owl:versionIRI <https://w3id.org/narratia/ontology/0.2> ;
+    owl:priorVersion <https://w3id.org/narratia/ontology/0.1> ;
+    owl:versionInfo "0.2" ;
+    foaf:maker [ foaf:homepage <https://narratia-eccch.eu/> ;
+                 foaf:name "NARRATIA project"
+               ] .
+
+# Vocabulary draft (0.2): all four logical categories in the main ontology.
+# story-model covers narrative structures, character roles, and fact/fiction annotations.
+# Existing imported terms are reused without redeclaration. Controlled vocabularies,
+# instance data, validation shapes and the asset metadata profile are maintained separately.
+# Class specialisations are declared with classes; external property alignments appear below.
+# v0.2 simplifies property domains/ranges. Unions are retained only for composition,
+# contextual character participation and physical/virtual settings. Common imported
+# superclasses are used where semantically appropriate. Redundant subproperty
+# domain/range axioms are omitted; they are inherited from the superproperty.
+# Broadly applicable properties without a domain preserve flexibility; application
+# constraints can be added in SHACL. Domain/range axioms are inference, not validation.
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+### story-model
+
+# No additional annotation properties defined for this category in this draft.
+
+### visitor-interaction
+
+# No additional annotation properties defined for this category in this draft.
+
+### heritage-integration
+
+# No additional annotation properties defined for this category in this draft.
+
+### provenance-governance
+
+# No additional annotation properties defined for this category in this draft.
+
+#################################################################
+#    Datatypes
+#################################################################
+
+### story-model
+
+# No additional datatypes defined for this category in this draft.
+
+### visitor-interaction
+
+# No additional datatypes defined for this category in this draft.
+
+### heritage-integration
+
+# No additional datatypes defined for this category in this draft.
+
+### provenance-governance
+
+# No additional datatypes defined for this category in this draft.
+
+#################################################################
+#    Object Properties
+#################################################################
+
+### story-model
+
+narratia:realisesTemplate
+    a owl:ObjectProperty ;
+    rdfs:label "Realises Template"@en ;
+    rdfs:comment "Relates a narrative to a template whose structure or content it realises."@en ;
+    rdfs:domain nont:Narrative ;
+    rdfs:range narratia:NarrativeTemplate .
+
+narratia:hasNarrativeUnit
+    a owl:ObjectProperty ;
+    rdfs:label "Has Narrative Unit"@en ;
+    rdfs:comment "Relates narrative content or a template to a constituent unit of narrative structure."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( nont:Narrative nont:Narration narratia:NarrativeTemplate narratia:NarrativeUnit ) ] ;
+    rdfs:range narratia:NarrativeUnit .
+
+narratia:hasScene
+    a owl:ObjectProperty ;
+    rdfs:label "Has Scene"@en ;
+    rdfs:comment "Relates a narrative, narration, template or narrative unit to a scene it contains."@en ;
+    rdfs:range narratia:Scene ;
+    rdfs:subPropertyOf narratia:hasNarrativeUnit .
+
+narratia:hasStoryBeat
+    a owl:ObjectProperty ;
+    rdfs:label "Has Story Beat"@en ;
+    rdfs:comment "Relates narrative content or a template to a story beat it contains."@en ;
+    rdfs:range narratia:StoryBeat ;
+    rdfs:subPropertyOf narratia:hasNarrativeUnit .
+
+narratia:hasNarrativeFunction
+    a owl:ObjectProperty ;
+    rdfs:label "Has Narrative Function"@en ;
+    rdfs:comment "Classifies the structural function of a narrative unit."@en ;
+    rdfs:domain narratia:NarrativeUnit ;
+    rdfs:range narratia:NarrativeFunction .
+
+narratia:hasPerspective
+    a owl:ObjectProperty ;
+    rdfs:label "Has Perspective"@en ;
+    rdfs:comment "Associates narrative content with its mode of viewpoint or perspective."@en ;
+    rdfs:domain crm:E89_Propositional_Object ;
+    rdfs:range narratia:NarrativePerspective .
+
+narratia:hasDialogue
+    a owl:ObjectProperty ;
+    rdfs:label "Has Dialogue"@en ;
+    rdfs:comment "Associates a narrative unit with an exchange of linguistic content."@en ;
+    rdfs:domain narratia:NarrativeUnit ;
+    rdfs:range narratia:Dialogue .
+
+narratia:hasDialogueTurn
+    a owl:ObjectProperty ;
+    rdfs:label "Has Dialogue Turn"@en ;
+    rdfs:comment "Identifies an individual turn constituting part of a dialogue."@en ;
+    rdfs:domain narratia:Dialogue ;
+    rdfs:range narratia:DialogueTurn .
+
+narratia:hasCharacterParticipation
+    a owl:ObjectProperty ;
+    rdfs:label "Has Character Participation"@en ;
+    rdfs:comment "Relates a narrative context to a qualified character participation within it. May be used with a narrative, a template, a narrative structural unit or a story event."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( nont:Narrative narratia:NarrativeTemplate narratia:NarrativeUnit narratia:StoryEvent ) ] ;
+    rdfs:range narratia:CharacterWithRole .
+
+narratia:hasCharacterSubject
+    a owl:ObjectProperty ;
+    rdfs:label "Has Character Subject"@en ;
+    rdfs:comment "Identifies the persona participating in the narrative context qualified by the CharacterWithRole instance."@en ;
+    rdfs:domain narratia:CharacterWithRole ;
+    rdfs:range narratia:Character .
+
+narratia:hasCharacter
+    a owl:ObjectProperty ;
+    rdfs:label "Has Character"@en ;
+    rdfs:comment "Relates a narrative context directly to a character participating in it. A shortcut of the qualified participation pattern, inferable via the property chain; a direct assertion need not entail the existence of a qualified participation."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( nont:Narrative narratia:NarrativeTemplate narratia:NarrativeUnit narratia:StoryEvent ) ] ;
+    rdfs:range narratia:Character ;
+    owl:propertyChainAxiom ( narratia:hasCharacterParticipation narratia:hasCharacterSubject ) .
+
+narratia:represents
+    a owl:ObjectProperty ;
+    rdfs:label "Represents"@en ;
+    rdfs:comment "Relates a narrative character to an actual actor represented by that persona. This relation does not identify the character with the actor or assert that fictional actions were performed by the actor."@en ;
+    rdfs:domain narratia:Character ;
+    rdfs:range nont:Actor .
+
+narratia:hasNarrativeRole
+    a owl:ObjectProperty ;
+    rdfs:label "Has Narrative Role"@en ;
+    rdfs:comment "Associates a qualified character participation with a storytelling role in that context."@en ;
+    rdfs:domain narratia:CharacterWithRole ;
+    rdfs:range narratia:NarrativeRole .
+
+narratia:hasCulturalRole
+    a owl:ObjectProperty ;
+    rdfs:label "Has Cultural Role"@en ;
+    rdfs:comment "Associates a qualified character participation with a social or cultural role represented in that narrative context. The same vocabulary concept may also be used for a historical actor's nont:hasRole, without implying historical accuracy."@en ;
+    rdfs:domain narratia:CharacterWithRole ;
+    rdfs:range narratia:CulturalRole .
+
+narratia:hasSpeaker
+    a owl:ObjectProperty ;
+    rdfs:label "Has Speaker"@en ;
+    rdfs:comment "Identifies the narrative persona whose speech is represented by a dialogue turn."@en ;
+    rdfs:domain narratia:DialogueTurn ;
+    rdfs:range narratia:Character .
+
+narratia:hasAddressee
+    a owl:ObjectProperty ;
+    rdfs:label "Has Addressee"@en ;
+    rdfs:comment "Identifies a narrative persona to whom a dialogue turn is addressed."@en ;
+    rdfs:domain narratia:DialogueTurn ;
+    rdfs:range narratia:Character .
+
+narratia:hasGoal
+    a owl:ObjectProperty ;
+    rdfs:label "Has Goal"@en ;
+    rdfs:comment "Associates a narrative persona with a goal or motivation within the narrative."@en ;
+    rdfs:domain narratia:Character ;
+    rdfs:range narratia:CharacterGoal .
+
+narratia:hasCharacterRelationship
+    a owl:ObjectProperty ;
+    rdfs:label "Has Character Relationship"@en ;
+    rdfs:comment "Relates a character to an assertion about a relationship involving that character."@en ;
+    rdfs:domain narratia:Character ;
+    rdfs:range narratia:CharacterRelationship .
+
+narratia:hasRelatedCharacter
+    a owl:ObjectProperty ;
+    rdfs:label "Has Related Character"@en ;
+    rdfs:comment "Identifies another character involved in the relationship described by a CharacterRelationship."@en ;
+    rdfs:domain narratia:CharacterRelationship ;
+    rdfs:range narratia:Character .
+
+narratia:hasAvatar
+    a owl:ObjectProperty ;
+    rdfs:label "Has Avatar"@en ;
+    rdfs:comment "Relates a narrative persona to a digital object representing it as an avatar. The digital representation is distinct from the character and the actual actor."@en ;
+    rdfs:domain narratia:Character ;
+    rdfs:range crmdig:D1_Digital_Object .
+
+narratia:basedOnNarrative
+    a owl:ObjectProperty ;
+    rdfs:label "Based On Narrative"@en ;
+    rdfs:comment "Identifies a source narrative used as a basis for another narrative, including a historically grounded knowledge graph-based narrative (KGBN). The source narrative can retain its own fabula and historical event descriptions; the relation does not establish that the derived content is factual."@en ;
+    rdfs:domain nont:Narrative ;
+    rdfs:range nont:Narrative .
+
+narratia:hasStoryWorld
+    a owl:ObjectProperty ;
+    rdfs:label "Has Story World"@en ;
+    rdfs:comment "Identifies the conceptual world in which a narrative takes place."@en ;
+    rdfs:domain nont:Narrative ;
+    rdfs:range narratia:StoryWorld .
+
+narratia:hasStoryEvent
+    a owl:ObjectProperty ;
+    rdfs:label "Has Story Event"@en ;
+    rdfs:comment "Relates a story world to a represented event within it."@en ;
+    rdfs:domain narratia:StoryWorld ;
+    rdfs:range narratia:StoryEvent .
+
+narratia:depictsStoryEvent
+    a owl:ObjectProperty ;
+    rdfs:label "Depicts Story Event"@en ;
+    rdfs:comment "Relates a narrative unit to a story event represented through that unit."@en ;
+    rdfs:domain narratia:NarrativeUnit ;
+    rdfs:range narratia:StoryEvent .
+
+narratia:basedOnHistoricalEvent
+    a owl:ObjectProperty ;
+    rdfs:label "Based On Historical Event"@en ;
+    rdfs:comment "Relates a story event to an actual event on which its representation is based. It does not assert equivalence or identity of the two."@en ;
+    rdfs:domain narratia:StoryEvent ;
+    rdfs:range nont:Event .
+
+narratia:hasContentStatus
+    a owl:ObjectProperty ;
+    rdfs:label "Has Content Status"@en ;
+    rdfs:comment "Associates a content item or a qualifying annotation with a classification of its factual or fictional nature. The classification is not a statement of confirmed historical truth."@en ;
+    rdfs:domain crm:E28_Conceptual_Object ;
+    rdfs:range narratia:ContentStatus .
+
+narratia:hasContentAnnotation
+    a owl:ObjectProperty ;
+    rdfs:label "Has Content Annotation"@en ;
+    rdfs:comment "Relates narrative content to a separate annotation that qualifies or describes that content."@en ;
+    rdfs:domain crm:E28_Conceptual_Object ;
+    rdfs:range narratia:NarrativeContentAnnotation ;
+    owl:inverseOf narratia:annotatesNarrativeContent .
+
+narratia:annotatesNarrativeContent
+    a owl:ObjectProperty ;
+    rdfs:label "Annotates Narrative Content"@en ;
+    rdfs:comment "Identifies the narrative content to which an annotation applies."@en ;
+    rdfs:domain narratia:NarrativeContentAnnotation ;
+    rdfs:range crm:E28_Conceptual_Object .
+
+### visitor-interaction
+
+narratia:hasVisitor
+    a owl:ObjectProperty ;
+    rdfs:label "Has Visitor"@en ;
+    rdfs:comment "Identifies a visitor participating in an actual experience session. An implementation may use appropriately pseudonymous identifiers."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range crm:E21_Person .
+
+narratia:hasExperienceDesign
+    a owl:ObjectProperty ;
+    rdfs:label "Has Experience Design"@en ;
+    rdfs:comment "Relates an actual experience session to the specification it implements."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range narratia:ExperienceDesign .
+
+narratia:hasExperienceTemplate
+    a owl:ObjectProperty ;
+    rdfs:label "Has Experience Template"@en ;
+    rdfs:comment "Relates an experience design to a narrative template used in that design."@en ;
+    rdfs:domain narratia:ExperienceDesign ;
+    rdfs:range narratia:NarrativeTemplate .
+
+narratia:hasEntryScene
+    a owl:ObjectProperty ;
+    rdfs:label "Has Entry Scene"@en ;
+    rdfs:comment "Identifies a scene intended as an entry point for a narrative template or interactive narrative."@en ;
+    rdfs:subPropertyOf narratia:hasScene .
+
+narratia:followsNarrative
+    a owl:ObjectProperty ;
+    rdfs:label "Follows Narrative"@en ;
+    rdfs:comment "Identifies a narrative being experienced in a session."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range nont:Narrative .
+
+narratia:hasInteraction
+    a owl:ObjectProperty ;
+    rdfs:label "Has Interaction"@en ;
+    rdfs:comment "Identifies an actual visitor interaction constituting part of an experience session."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range narratia:UserInteraction .
+
+narratia:hasDecisionPoint
+    a owl:ObjectProperty ;
+    rdfs:label "Has Decision Point"@en ;
+    rdfs:comment "Relates a scene to a decision point it offers."@en ;
+    rdfs:domain narratia:Scene ;
+    rdfs:range narratia:DecisionPoint .
+
+narratia:hasChoice
+    a owl:ObjectProperty ;
+    rdfs:label "Has Choice"@en ;
+    rdfs:comment "Associates a decision point with a possible choice."@en ;
+    rdfs:domain narratia:DecisionPoint ;
+    rdfs:range narratia:Choice .
+
+narratia:selectedChoice
+    a owl:ObjectProperty ;
+    rdfs:label "Selected Choice"@en ;
+    rdfs:comment "Identifies the defined choice selected during an actual visitor interaction."@en ;
+    rdfs:domain narratia:ChoiceSelection ;
+    rdfs:range narratia:Choice .
+
+narratia:hasTransition
+    a owl:ObjectProperty ;
+    rdfs:label "Has Transition"@en ;
+    rdfs:comment "Associates a choice with a possible transition resulting from its selection."@en ;
+    rdfs:domain narratia:Choice ;
+    rdfs:range narratia:Transition .
+
+narratia:fromScene
+    a owl:ObjectProperty ;
+    rdfs:label "From Scene"@en ;
+    rdfs:comment "Identifies the source scene of a possible transition."@en ;
+    rdfs:domain narratia:Transition ;
+    rdfs:range narratia:Scene .
+
+narratia:toScene
+    a owl:ObjectProperty ;
+    rdfs:label "To Scene"@en ;
+    rdfs:comment "Identifies the target scene of a possible transition."@en ;
+    rdfs:domain narratia:Transition ;
+    rdfs:range narratia:Scene .
+
+narratia:hasCondition
+    a owl:ObjectProperty ;
+    rdfs:label "Has Condition"@en ;
+    rdfs:comment "Associates a transition or trigger with an enabling condition."@en ;
+    rdfs:domain crm:E73_Information_Object ;
+    rdfs:range narratia:Condition .
+
+narratia:hasCurrentState
+    a owl:ObjectProperty ;
+    rdfs:label "Has Current State"@en ;
+    rdfs:comment "Relates an experience session to a representation of its current narrative state in the relevant recording context."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range narratia:NarrativeState .
+
+narratia:hasNarrativePath
+    a owl:ObjectProperty ;
+    rdfs:label "Has Narrative Path"@en ;
+    rdfs:comment "Associates a session with a record of the progression through its scenes."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range narratia:NarrativePath .
+
+narratia:hasPathStep
+    a owl:ObjectProperty ;
+    rdfs:label "Has Path Step"@en ;
+    rdfs:comment "Relates a recorded narrative path to a scene occurrence constituting a step in that path."@en ;
+    rdfs:domain narratia:NarrativePath ;
+    rdfs:range narratia:SceneOccurrence .
+
+narratia:hasSceneOccurrence
+    a owl:ObjectProperty ;
+    rdfs:label "Has Scene Occurrence"@en ;
+    rdfs:comment "Identifies an actual scene occurrence within an experience session."@en ;
+    rdfs:domain narratia:ExperienceSession ;
+    rdfs:range narratia:SceneOccurrence .
+
+narratia:presentedScene
+    a owl:ObjectProperty ;
+    rdfs:label "Presented Scene"@en ;
+    rdfs:comment "Identifies the designed scene presented or experienced during an actual scene occurrence."@en ;
+    rdfs:domain narratia:SceneOccurrence ;
+    rdfs:range narratia:Scene .
+
+narratia:hasVisitorProfile
+    a owl:ObjectProperty ;
+    rdfs:label "Has Visitor Profile"@en ;
+    rdfs:comment "Associates a visitor with a profile describing relevant preferences and characteristics."@en ;
+    rdfs:domain crm:E21_Person ;
+    rdfs:range narratia:VisitorProfile .
+
+narratia:hasPreference
+    a owl:ObjectProperty ;
+    rdfs:label "Has Preference"@en ;
+    rdfs:comment "Associates a visitor profile with a recorded preference."@en ;
+    rdfs:domain narratia:VisitorProfile ;
+    rdfs:range narratia:VisitorPreference .
+
+narratia:hasInterest
+    a owl:ObjectProperty ;
+    rdfs:label "Has Interest"@en ;
+    rdfs:comment "Associates a visitor profile with a recorded interest."@en ;
+    rdfs:range narratia:VisitorInterest ;
+    rdfs:subPropertyOf narratia:hasPreference .
+
+narratia:hasAccessibilityPreference
+    a owl:ObjectProperty ;
+    rdfs:label "Has Accessibility Preference"@en ;
+    rdfs:comment "Associates a visitor profile with a recorded accessibility preference."@en ;
+    rdfs:range narratia:AccessibilityPreference ;
+    rdfs:subPropertyOf narratia:hasPreference .
+
+narratia:preferenceTopic
+    a owl:ObjectProperty ;
+    rdfs:label "Preference Topic"@en ;
+    rdfs:comment "Identifies an entity or subject relevant to a recorded preference, for example a topic, period or heritage entity."@en ;
+    rdfs:domain narratia:VisitorPreference ;
+    rdfs:range crm:E1_CRM_Entity .
+
+narratia:hasContext
+    a owl:ObjectProperty ;
+    rdfs:label "Has Context"@en ;
+    rdfs:comment "Associates a session or adaptation process with relevant experiential context."@en ;
+    rdfs:domain crm:E7_Activity ;
+    rdfs:range narratia:ExperienceContext .
+
+narratia:prefersLanguage
+    a owl:ObjectProperty ;
+    rdfs:label "Prefers Language"@en ;
+    rdfs:comment "Identifies a language preferred by a visitor for the experience."@en ;
+    rdfs:domain narratia:VisitorProfile ;
+    rdfs:range crm:E56_Language .
+
+narratia:prefersModality
+    a owl:ObjectProperty ;
+    rdfs:label "Prefers Modality"@en ;
+    rdfs:comment "Identifies a preferred presentation or interaction modality, classified using a controlled vocabulary."@en ;
+    rdfs:domain narratia:VisitorProfile ;
+    rdfs:range crm:E55_Type .
+
+narratia:prefersNarrativeStyle
+    a owl:ObjectProperty ;
+    rdfs:label "Prefers Narrative Style"@en ;
+    rdfs:comment "Identifies a preferred narrative style or genre through a classification concept."@en ;
+    rdfs:domain narratia:VisitorProfile ;
+    rdfs:range crm:E55_Type .
+
+narratia:adaptsNarrative
+    a owl:ObjectProperty ;
+    rdfs:label "Adapts Narrative"@en ;
+    rdfs:comment "Identifies the narrative to which a computational adaptation process is applied."@en ;
+    rdfs:domain narratia:NarrativeAdaptation ;
+    rdfs:range nont:Narrative .
+
+narratia:producesAdaptedNarrative
+    a owl:ObjectProperty ;
+    rdfs:label "Produces Adapted Narrative"@en ;
+    rdfs:comment "Identifies a narrative created as a result of a computational adaptation process, where a new narrative is produced."@en ;
+    rdfs:domain narratia:NarrativeAdaptation ;
+    rdfs:range nont:Narrative .
+
+narratia:usesVisitorProfile
+    a owl:ObjectProperty ;
+    rdfs:label "Uses Visitor Profile"@en ;
+    rdfs:comment "Identifies the visitor profile used to personalise a session or narrative adaptation."@en ;
+    rdfs:domain crm:E7_Activity ;
+    rdfs:range narratia:VisitorProfile .
+
+narratia:atPointOfInterest
+    a owl:ObjectProperty ;
+    rdfs:label "At Point Of Interest"@en ;
+    rdfs:comment "Identifies a point of interest relevant to the recorded experience context. It does not by itself assert the visitor's exact physical location."@en ;
+    rdfs:domain narratia:ExperienceContext ;
+    rdfs:range narratia:PointOfInterest .
+
+### heritage-integration
+
+narratia:usesAsset
+    a owl:ObjectProperty ;
+    rdfs:label "Uses Asset"@en ;
+    rdfs:comment "Associates narrative or experience content with a digital asset used for its realisation or presentation."@en ;
+    rdfs:domain crm:E28_Conceptual_Object ;
+    rdfs:range crmdig:D1_Digital_Object .
+
+narratia:hasSetting
+    a owl:ObjectProperty ;
+    rdfs:label "Has Setting"@en ;
+    rdfs:comment "Associates narrative content with a place or a virtual environment used as its setting. It does not assert that a fictional event actually occurred at that place."@en ;
+    rdfs:domain crm:E89_Propositional_Object ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( crm:E53_Place narratia:VirtualEnvironment ) ] .
+
+narratia:hasPointOfInterest
+    a owl:ObjectProperty ;
+    rdfs:label "Has Point Of Interest"@en ;
+    rdfs:comment "Relates experience or scene design, or a virtual environment, to a point of interest selected in that context."@en ;
+    rdfs:domain crm:E73_Information_Object ;
+    rdfs:range narratia:PointOfInterest .
+
+narratia:refersToHeritageEntity
+    a owl:ObjectProperty ;
+    rdfs:label "Refers To Heritage Entity"@en ;
+    rdfs:comment "Associates narrative or experience content with a heritage entity to which it refers."@en ;
+    rdfs:domain crm:E89_Propositional_Object ;
+    rdfs:range hdto:HC1_Heritage_Entity .
+
+narratia:hasSpatialAnchor
+    a owl:ObjectProperty ;
+    rdfs:label "Has Spatial Anchor"@en ;
+    rdfs:comment "Associates experience content or a trigger with a spatial anchor used for placement or activation."@en ;
+    rdfs:domain crm:E73_Information_Object ;
+    rdfs:range narratia:SpatialAnchor .
+
+narratia:anchoredTo
+    a owl:ObjectProperty ;
+    rdfs:label "Anchored To"@en ;
+    rdfs:comment "Identifies the entity providing the reference for a spatial anchor, such as a physical object, a place or a digital object."@en ;
+    rdfs:domain narratia:SpatialAnchor ;
+    rdfs:range crm:E1_CRM_Entity .
+
+narratia:hasAnchorGeometry
+    a owl:ObjectProperty ;
+    rdfs:label "Has Anchor Geometry"@en ;
+    rdfs:comment "Associates a spatial anchor with a geometric representation. Geometry serialization can reuse nont:asWKT or appropriate GeoSPARQL terms."@en ;
+    rdfs:domain narratia:SpatialAnchor ;
+    rdfs:range nont:Geometry .
+
+narratia:hasAugmentation
+    a owl:ObjectProperty ;
+    rdfs:label "Has Augmentation"@en ;
+    rdfs:comment "Associates a point of interest, scene or virtual environment with digital content augmenting its presentation."@en ;
+    rdfs:domain crm:E73_Information_Object ;
+    rdfs:range narratia:Augmentation .
+
+narratia:hasTrigger
+    a owl:ObjectProperty ;
+    rdfs:label "Has Trigger"@en ;
+    rdfs:comment "Associates narrative or experience design with a trigger applicable in that context."@en ;
+    rdfs:domain crm:E73_Information_Object ;
+    rdfs:range narratia:NarrativeTrigger .
+
+narratia:triggerSource
+    a owl:ObjectProperty ;
+    rdfs:label "Trigger Source"@en ;
+    rdfs:comment "Identifies the entity used as a source of a narrative trigger, such as a heritage entity, place, character, point of interest or digital asset."@en ;
+    rdfs:domain narratia:NarrativeTrigger ;
+    rdfs:range crm:E1_CRM_Entity .
+
+narratia:activatesScene
+    a owl:ObjectProperty ;
+    rdfs:label "Activates Scene"@en ;
+    rdfs:comment "Identifies a scene intended to be activated when the trigger is satisfied."@en ;
+    rdfs:domain narratia:NarrativeTrigger ;
+    rdfs:range narratia:Scene .
+
+narratia:activatesStoryBeat
+    a owl:ObjectProperty ;
+    rdfs:label "Activates Story Beat"@en ;
+    rdfs:comment "Identifies a story beat intended to be activated when the trigger is satisfied."@en ;
+    rdfs:domain narratia:NarrativeTrigger ;
+    rdfs:range narratia:StoryBeat .
+
+narratia:activatesTransition
+    a owl:ObjectProperty ;
+    rdfs:label "Activates Transition"@en ;
+    rdfs:comment "Identifies a possible transition intended to be activated when the trigger is satisfied."@en ;
+    rdfs:domain narratia:NarrativeTrigger ;
+    rdfs:range narratia:Transition .
+
+### provenance-governance
+
+narratia:groundedIn
+    a owl:ObjectProperty ;
+    rdfs:label "Grounded In"@en ;
+    rdfs:comment "Associates content, generation, constraints or curatorial assessment with a proposition set used as historical grounding or evidential context. This relation does not assert that the propositions are true or approved."@en ;
+    rdfs:range crminf:I4_Proposition_Set .
+
+narratia:usesNarrativeTemplate
+    a owl:ObjectProperty ;
+    rdfs:label "Uses Narrative Template"@en ;
+    rdfs:comment "Identifies a narrative template used in a generation or adaptation activity."@en ;
+    rdfs:domain crmdig:D10_Software_Execution ;
+    rdfs:range narratia:NarrativeTemplate .
+
+narratia:usesPrompt
+    a owl:ObjectProperty ;
+    rdfs:label "Uses Prompt"@en ;
+    rdfs:comment "Identifies a linguistic prompt used in a narrative generation or adaptation activity."@en ;
+    rdfs:domain crmdig:D10_Software_Execution ;
+    rdfs:range narratia:GenerationPrompt .
+
+narratia:hasGenerationConstraint
+    a owl:ObjectProperty ;
+    rdfs:label "Has Generation Constraint"@en ;
+    rdfs:comment "Associates a narrative template, generation activity or adaptation activity with an applicable constraint."@en ;
+    rdfs:range narratia:NarrativeConstraint .
+
+narratia:generatesNarrative
+    a owl:ObjectProperty ;
+    rdfs:label "Generates Narrative"@en ;
+    rdfs:comment "Identifies a narrative created by a computational narrative generation activity."@en ;
+    rdfs:domain narratia:NarrativeGeneration ;
+    rdfs:range nont:Narrative .
+
+narratia:reviewsContent
+    a owl:ObjectProperty ;
+    rdfs:label "Reviews Content"@en ;
+    rdfs:comment "Identifies the narrative content, historical knowledge or other entity subject to a curatorial review."@en ;
+    rdfs:domain narratia:CuratorialReview ;
+    rdfs:range crm:E1_CRM_Entity .
+
+narratia:hasCuratorialDecision
+    a owl:ObjectProperty ;
+    rdfs:label "Has Curatorial Decision"@en ;
+    rdfs:comment "Associates a curatorial review with a decision made as part of that review."@en ;
+    rdfs:domain narratia:CuratorialReview ;
+    rdfs:range narratia:CuratorialDecision .
+
+narratia:decidesOn
+    a owl:ObjectProperty ;
+    rdfs:label "Decides On"@en ;
+    rdfs:comment "Identifies the content, proposition set or other entity to which a curatorial decision assigns an evaluative attribute."@en ;
+    rdfs:domain narratia:CuratorialDecision ;
+    rdfs:range crm:E1_CRM_Entity .
+
+narratia:hasReviewStatus
+    a owl:ObjectProperty ;
+    rdfs:label "Has Review Status"@en ;
+    rdfs:comment "Identifies the review status assigned by a particular curatorial decision. It does not itself establish that historical claims are true."@en ;
+    rdfs:domain narratia:CuratorialDecision ;
+    rdfs:range narratia:ReviewStatus .
+
+#################################################################
+#    Data properties
+#################################################################
+
+### story-model
+
+narratia:sequenceIndex
+    a owl:DatatypeProperty ;
+    rdfs:label "Sequence Index"@en ;
+    rdfs:comment "The position of a contextual dialogue turn or scene occurrence in its containing ordered sequence. Indexing conventions and uniqueness are specified in application profiles, not by this property."@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+### visitor-interaction
+
+narratia:conditionExpression
+    a owl:DatatypeProperty ;
+    rdfs:label "Condition Expression"@en ;
+    rdfs:comment "A lexical expression of a condition in an expression language agreed by the interoperating components. No expression language or execution semantics are prescribed by this ontology version."@en ;
+    rdfs:domain narratia:Condition ;
+    rdfs:range xsd:string .
+
+narratia:isDefaultChoice
+    a owl:DatatypeProperty ;
+    rdfs:label "Is Default Choice"@en ;
+    rdfs:comment "Indicates whether a choice is specified as default in its defining decision context, if applicable."@en ;
+    rdfs:domain narratia:Choice ;
+    rdfs:range xsd:boolean .
+
+narratia:preferenceWeight
+    a owl:DatatypeProperty ;
+    rdfs:label "Preference Weight"@en ;
+    rdfs:comment "A numeric relative weight associated with a visitor preference. The scale and interpretation are defined by the relevant application profile."@en ;
+    rdfs:domain narratia:VisitorPreference ;
+    rdfs:range xsd:decimal .
+
+narratia:preferredDuration
+    a owl:DatatypeProperty ;
+    rdfs:label "Preferred Duration"@en ;
+    rdfs:comment "A preferred experience duration expressed as an XML Schema duration."@en ;
+    rdfs:domain narratia:VisitorProfile ;
+    rdfs:range xsd:duration .
+
+### heritage-integration
+
+# No additional data properties defined for this category in this draft.
+
+### provenance-governance
+
+narratia:assessmentScore
+    a owl:DatatypeProperty ;
+    rdfs:label "Assessment Score"@en ;
+    rdfs:comment "A numeric score assigned by a curatorial decision when an explicit evaluation method and scale have been defined."@en ;
+    rdfs:domain narratia:CuratorialDecision ;
+    rdfs:range xsd:decimal .
+
+#################################################################
+#    Classes
+#################################################################
+
+### story-model
+
+narratia:InteractiveNarrative
+    a owl:Class ;
+    rdfs:label "Interactive Narrative"@en ;
+    rdfs:comment "A narrative that is intended to be communicated through an interactive storytelling experience. A template may specify alternative paths; a realised narrative is an account of connected story content."@en ;
+    rdfs:subClassOf nont:Narrative .
+
+narratia:NarrativeTemplate
+    a owl:Class ;
+    rdfs:label "Narrative Template"@en ;
+    rdfs:comment "A reusable specification of possible narrative structure, content, choices or constraints from which one or more narratives may be realised. It is not necessarily a completed narrative."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:NarrativeUnit
+    a owl:Class ;
+    rdfs:label "Narrative Unit"@en ;
+    rdfs:comment "An identifiable unit of narrative content or structure that can form part of a narrative, narration or narrative template."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:Act
+    a owl:Class ;
+    rdfs:label "Act"@en ;
+    rdfs:comment "A major structural division of a narrative, potentially containing multiple scenes or other narrative units."@en ;
+    rdfs:subClassOf narratia:NarrativeUnit .
+
+narratia:Scene
+    a owl:Class ;
+    rdfs:label "Scene"@en ;
+    rdfs:comment "A unit of narrative content presenting one or more story situations, actions or exchanges in a particular narrative context. A scene is a designed content unit, not an actual event or a presentation occurrence."@en ;
+    rdfs:subClassOf narratia:NarrativeUnit .
+
+narratia:StoryBeat
+    a owl:Class ;
+    rdfs:label "Story Beat"@en ;
+    rdfs:comment "A relatively fine-grained unit of storytelling representing a meaningful development, action or change within a narrative."@en ;
+    rdfs:subClassOf narratia:NarrativeUnit .
+
+narratia:NarrativeFunction
+    a owl:Class ;
+    rdfs:label "Narrative Function"@en ;
+    rdfs:comment "A classification of the structural function of a narrative unit or story element, for example departure, test or return. Individual functions can be defined in a controlled vocabulary."@en ;
+    rdfs:subClassOf crm:E55_Type .
+
+narratia:NarrativeRole
+    a owl:Class ;
+    rdfs:label "Narrative Role"@en ;
+    rdfs:comment "A classification of the storytelling function of a character in a narrative context, such as mentor, protagonist or helper. It is distinct from a social or cultural role."@en ;
+    rdfs:subClassOf crm:E55_Type .
+
+narratia:NarrativePerspective
+    a owl:Class ;
+    rdfs:label "Narrative Perspective"@en ;
+    rdfs:comment "A classification of the viewpoint or mode of perspective through which narrative content is presented."@en ;
+    rdfs:subClassOf crm:E55_Type .
+
+narratia:Dialogue
+    a owl:Class ;
+    rdfs:label "Dialogue"@en ;
+    rdfs:comment "An identifiable linguistic exchange represented in a narrative, potentially composed of multiple dialogue turns. Its digital or audiovisual renditions are distinct resources."@en ;
+    rdfs:subClassOf crm:E33_Linguistic_Object .
+
+narratia:DialogueTurn
+    a owl:Class ;
+    rdfs:label "Dialogue Turn"@en ;
+    rdfs:comment "An identifiable contribution to a dialogue by a speaker, in a particular sequence of exchanges."@en ;
+    rdfs:subClassOf crm:E33_Linguistic_Object .
+
+narratia:Character
+    a owl:Class ;
+    rdfs:label "Character"@en ;
+    rdfs:comment "A persona represented within a narrative, which may be based on an actual historical actor, an entirely fictional entity, or a combination of historical and fictional elements. A character is distinct from an actual actor and from its digital avatar or other media representations."@en ;
+    rdfs:subClassOf crm:E28_Conceptual_Object .
+
+narratia:HistoricalCharacter
+    a owl:Class ;
+    rdfs:label "Historical Character"@en ;
+    rdfs:comment "A narrative character representing or substantially based on an identifiable historical actor. The character is a narrative persona, not the historical actor itself."@en ;
+    rdfs:subClassOf narratia:Character .
+
+narratia:FictionalCharacter
+    a owl:Class ;
+    rdfs:label "Fictional Character"@en ;
+    rdfs:comment "A character invented for a narrative, rather than a representation of an identifiable historical actor. It may still be inspired by historical contexts or sources."@en ;
+    rdfs:subClassOf narratia:Character .
+
+narratia:FictionalisedHistoricalCharacter
+    a owl:Class ;
+    rdfs:label "Fictionalised Historical Character"@en ;
+    rdfs:comment "A narrative persona based on an identifiable historical actor whose portrayal incorporates imagined or fictionalised elements."@en ;
+    rdfs:subClassOf narratia:HistoricalCharacter .
+
+narratia:CharacterWithRole
+    a owl:Class ;
+    rdfs:label "Character With Role"@en ;
+    rdfs:comment "A qualified participation of a character in a particular narrative context, such as a narrative or scene, associating the character with narrative and/or cultural roles. It is distinct from nont:ActorWithRole, which qualifies participation of an actual actor in an event."@en ;
+    rdfs:subClassOf crm:E1_CRM_Entity .
+
+narratia:CulturalRole
+    a owl:Class ;
+    rdfs:label "Cultural Role"@en ;
+    rdfs:comment "A classification of a social, cultural, institutional or occupational role represented by a character. A vocabulary concept can also be used as a nont:Role in historical event participation, where appropriate; the classes are not asserted equivalent."@en ;
+    rdfs:subClassOf crm:E55_Type .
+
+narratia:CharacterGoal
+    a owl:Class ;
+    rdfs:label "Character Goal"@en ;
+    rdfs:comment "A desired outcome, intention or motivation attributed to a character within a narrative context. It need not describe the intentions of any actual person."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:CharacterRelationship
+    a owl:Class ;
+    rdfs:label "Character Relationship"@en ;
+    rdfs:comment "An identifiable narrative assertion describing a relationship of one character to another character, potentially classified and contextualised within a story."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:StoryWorld
+    a owl:Class ;
+    rdfs:label "Story World"@en ;
+    rdfs:comment "A conceptual representation of the world in which the events and characters of a narrative are situated, including historically grounded, fictional or alternative elements."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:StoryEvent
+    a owl:Class ;
+    rdfs:label "Story Event"@en ;
+    rdfs:comment "A representation of an event or occurrence within a story world, which may depict, reinterpret or invent an event. It does not by itself assert that the represented event occurred in historical reality."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:ContentStatus
+    a owl:Class ;
+    rdfs:label "Content Status"@en ;
+    rdfs:comment "A classification of the factual or fictional nature of a narrative content item, such as historically documented, imagined, dramatised or counterfactual. This is distinct from the evidential belief value or the curatorial approval status."@en ;
+    rdfs:subClassOf crm:E55_Type .
+
+narratia:NarrativeContentAnnotation
+    a owl:Class ;
+    rdfs:label "Narrative Content Annotation"@en ;
+    rdfs:comment "An annotation qualifying narrative content, for example recording its factual or fictional character, interpretation or historical grounding. The annotation is a separate resource that can be reviewed and attributed."@en ;
+    rdfs:subClassOf crmdig:D29_Annotation_Object .
+
+### visitor-interaction
+
+narratia:ExperienceDesign
+    a owl:Class ;
+    rdfs:label "Experience Design"@en ;
+    rdfs:comment "A reusable specification of a visitor experience, including selected narrative content, interaction design or points of interest."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:ExperienceSession
+    a owl:Class ;
+    rdfs:label "Experience Session"@en ;
+    rdfs:comment "An actual activity in which a visitor experiences a narrative or heritage experience, potentially comprising interactions and scene presentations."@en ;
+    rdfs:subClassOf crm:E7_Activity .
+
+narratia:UserInteraction
+    a owl:Class ;
+    rdfs:label "User Interaction"@en ;
+    rdfs:comment "An intentional interaction performed by a visitor during an experience session, for example selecting an option or engaging with a character."@en ;
+    rdfs:subClassOf crm:E7_Activity .
+
+narratia:DecisionPoint
+    a owl:Class ;
+    rdfs:label "Decision Point"@en ;
+    rdfs:comment "A designed point in a narrative or scene at which one or more possible choices can be offered."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:Choice
+    a owl:Class ;
+    rdfs:label "Choice"@en ;
+    rdfs:comment "A defined alternative available at a decision point, distinct from an actual visitor choice selection."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:ChoiceSelection
+    a owl:Class ;
+    rdfs:label "Choice Selection"@en ;
+    rdfs:comment "An actual interaction in which a visitor selects a defined choice at a decision point."@en ;
+    rdfs:subClassOf narratia:UserInteraction .
+
+narratia:Transition
+    a owl:Class ;
+    rdfs:label "Transition"@en ;
+    rdfs:comment "A specification of a possible progression from one scene to another, potentially enabled by a choice, trigger or condition. It is not an actual transition occurrence."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:Condition
+    a owl:Class ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "A contextual requirement or guard that can determine whether a narrative transition or trigger is enabled."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:NarrativePath
+    a owl:Class ;
+    rdfs:label "Narrative Path"@en ;
+    rdfs:comment "An identifiable record of the progression through scenes in a particular experience, potentially ordered through the scene occurrences it records."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:NarrativeState
+    a owl:Class ;
+    rdfs:label "Narrative State"@en ;
+    rdfs:comment "An identifiable representation of narrative progression or relevant state at a point in an experience. It is distinct from the narrative and the actual session."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:SceneOccurrence
+    a owl:Class ;
+    rdfs:label "Scene Occurrence"@en ;
+    rdfs:comment "An actual occurrence in which a scene is presented or experienced during a session, distinct from the designed scene."@en ;
+    rdfs:subClassOf crm:E5_Event .
+
+narratia:VisitorProfile
+    a owl:Class ;
+    rdfs:label "Visitor Profile"@en ;
+    rdfs:comment "A representation of visitor characteristics, interests and preferences relevant to experience personalisation. It is distinct from the person and from a particular session."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:VisitorPreference
+    a owl:Class ;
+    rdfs:label "Visitor Preference"@en ;
+    rdfs:comment "An identifiable recorded preference relevant to narrative or experience personalisation. The model does not require disclosure of directly identifying personal data."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:VisitorInterest
+    a owl:Class ;
+    rdfs:label "Visitor Interest"@en ;
+    rdfs:comment "A recorded interest in a topic, period, heritage entity or other subject relevant to tailoring an experience."@en ;
+    rdfs:subClassOf narratia:VisitorPreference .
+
+narratia:AccessibilityPreference
+    a owl:Class ;
+    rdfs:label "Accessibility Preference"@en ;
+    rdfs:comment "A recorded preference or requirement concerning accessible presentation or interaction in a visitor experience."@en ;
+    rdfs:subClassOf narratia:VisitorPreference .
+
+narratia:ExperienceContext
+    a owl:Class ;
+    rdfs:label "Experience Context"@en ;
+    rdfs:comment "An identifiable representation of situational information relevant to a specific experience, such as the current point of interest, available modalities or environmental context."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:NarrativeAdaptation
+    a owl:Class ;
+    rdfs:label "Narrative Adaptation"@en ;
+    rdfs:comment "A computational process adapting narrative content or its presentation based on a visitor profile, context or interaction."@en ;
+    rdfs:subClassOf crmdig:D10_Software_Execution .
+
+### heritage-integration
+
+narratia:PointOfInterest
+    a owl:Class ;
+    rdfs:label "Point Of Interest"@en ;
+    rdfs:comment "An identifiable contextual reference to one or more heritage entities, places, resources or settings selected for inclusion in an experience."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:VirtualEnvironment
+    a owl:Class ;
+    rdfs:label "Virtual Environment"@en ;
+    rdfs:comment "A digital object representing a virtual environment used for narrative presentation or heritage experience."@en ;
+    rdfs:subClassOf crmdig:D1_Digital_Object .
+
+narratia:SpatialAnchor
+    a owl:Class ;
+    rdfs:label "Spatial Anchor"@en ;
+    rdfs:comment "An identifiable spatial reference used to associate narrative or mixed-reality content with a physical or virtual referent and, where appropriate, a geometry."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+narratia:Augmentation
+    a owl:Class ;
+    rdfs:label "Augmentation"@en ;
+    rdfs:comment "Digital content intended to augment the presentation or experience of a physical or virtual heritage context."@en ;
+    rdfs:subClassOf crmdig:D1_Digital_Object .
+
+narratia:NarrativeTrigger
+    a owl:Class ;
+    rdfs:label "Narrative Trigger"@en ;
+    rdfs:comment "A specification linking a source such as a heritage object, environment, spatial anchor or visitor interaction to the activation of narrative content or a transition. It is distinct from an actual trigger occurrence."@en ;
+    rdfs:subClassOf crm:E73_Information_Object .
+
+### provenance-governance
+
+narratia:NarrativeGeneration
+    a owl:Class ;
+    rdfs:label "Narrative Generation"@en ;
+    rdfs:comment "A computational generation activity producing narrative content, potentially using historical grounding, prompts, templates, visitor context and curatorial constraints."@en ;
+    rdfs:subClassOf crmdig:D10_Software_Execution .
+
+narratia:GenerationPrompt
+    a owl:Class ;
+    rdfs:label "Generation Prompt"@en ;
+    rdfs:comment "An identifiable linguistic instruction or input for narrative generation. Digital encodings and other inputs can be described through CRMdig."@en ;
+    rdfs:subClassOf crm:E33_Linguistic_Object .
+
+narratia:NarrativeConstraint
+    a owl:Class ;
+    rdfs:label "Narrative Constraint"@en ;
+    rdfs:comment "An identifiable requirement or restriction governing the generation, adaptation or presentation of narrative content."@en ;
+    rdfs:subClassOf crm:E89_Propositional_Object .
+
+narratia:HistoricalConstraint
+    a owl:Class ;
+    rdfs:label "Historical Constraint"@en ;
+    rdfs:comment "A narrative constraint intended to maintain consistency with historically grounded knowledge or explicitly defined limits on historical interpretation."@en ;
+    rdfs:subClassOf narratia:NarrativeConstraint .
+
+narratia:CuratorialConstraint
+    a owl:Class ;
+    rdfs:label "Curatorial Constraint"@en ;
+    rdfs:comment "A narrative constraint established for curatorial, ethical, institutional or site-specific governance purposes."@en ;
+    rdfs:subClassOf narratia:NarrativeConstraint .
+
+narratia:CuratorialReview
+    a owl:Class ;
+    rdfs:label "Curatorial Review"@en ;
+    rdfs:comment "An actual curatorial activity reviewing narrative content, historical knowledge or related resources with reference to relevant evidence and guidelines."@en ;
+    rdfs:subClassOf crm:E7_Activity .
+
+narratia:CuratorialDecision
+    a owl:Class ;
+    rdfs:label "Curatorial Decision"@en ;
+    rdfs:comment "An identifiable curatorial assessment or decision assigning a review status or other evaluative attribute to the content or entity assessed."@en ;
+    rdfs:subClassOf crm:E13_Attribute_Assignment .
+
+narratia:ReviewStatus
+    a owl:Class ;
+    rdfs:label "Review Status"@en ;
+    rdfs:comment "A classification of the outcome or status of a curatorial decision, for example approved, rejected or requiring revision. It is distinct from content factuality and epistemic belief value."@en ;
+    rdfs:subClassOf crm:E55_Type .
+
+#################################################################
+#    Alignments
+#################################################################
+
+### story-model
+
+narratia:hasDialogueTurn
+    rdfs:subPropertyOf crm:P106_is_composed_of .
+
+narratia:annotatesNarrativeContent
+    rdfs:subPropertyOf crmdig:L43_annotates .
+
+### visitor-interaction
+
+narratia:hasVisitor
+    rdfs:subPropertyOf crm:P11_had_participant .
+
+narratia:hasInteraction
+    rdfs:subPropertyOf crm:P9_consists_of .
+
+narratia:producesAdaptedNarrative
+    rdfs:subPropertyOf crm:P94_has_created .
+
+### heritage-integration
+
+# Class specialisations appear in the Classes section; no additional property alignment.
+
+### provenance-governance
+
+narratia:generatesNarrative
+    rdfs:subPropertyOf crm:P94_has_created .
+
+narratia:hasCuratorialDecision
+    rdfs:subPropertyOf crm:P9_consists_of .
+
+narratia:decidesOn
+    rdfs:subPropertyOf crm:P140_assigned_attribute_to .
+
+narratia:hasReviewStatus
+    rdfs:subPropertyOf crm:P141_assigned .
+
+#################################################################
+#    Individuals
+#################################################################
+
+### story-model
+
+# No ontology individuals: vocabulary and example data are separate.
+
+### visitor-interaction
+
+# No ontology individuals: vocabulary and example data are separate.
+
+### heritage-integration
+
+# No ontology individuals: vocabulary and example data are separate.
+
+### provenance-governance
+
+# No ontology individuals: vocabulary and example data are separate.

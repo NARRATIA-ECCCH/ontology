@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1030" viewBox="0 0 1900 1030" role="img" aria-labelledby="title description">
+<title id="title">NARRATIA — Narrative composition and structures</title>
+<desc id="description">Conceptual view of v0.2. Each class occurs once. Object property arrows show representative valid subject classes; alternative union domains are documented below.</desc>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#255278"/></marker>
+<marker id="inherit" markerWidth="17" markerHeight="17" refX="16" refY="8.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 8.5 L1 16 Z" fill="#fff" stroke="#61758b" stroke-width="1.7"/></marker>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif}.class{font-size:19px;font-weight:600;fill:#16344c}.eq{font-size:16px;fill:#3d5d68}.edgeLabel{font-size:17px;font-weight:500;fill:#255278;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}.edge{fill:none;stroke:#255278;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.inherit{fill:none;stroke:#61758b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.note{font-size:16px;fill:#344e62}</style>
+</defs>
+<rect width="1900" height="1030" fill="#ffffff"/>
+<rect x="22" y="20" width="1856" height="65" rx="14" fill="#183c60"/>
+<text x="50" y="62" fill="white" font-size="29" font-weight="700">NARRATIA · Story model</text>
+<text x="502" y="62" fill="#dbeaf6" font-size="24">Narrative composition and structures</text>
+<text x="1850" y="60" fill="#dbeaf6" text-anchor="end" font-size="16">v0.2</text>
+<path class="inherit" d="M 220 315 V 218 H 820 V 188" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 650 315 V 245 H 955 V 188" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 1182 315 V 188" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 1662 315 V 188" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 650 495 V 381" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 895 590 V 550 H 1645 V 590"/>
+<path class="inherit" d="M 1245 590 V 550"/>
+<path class="inherit" d="M 1180 550 V 381" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 240 766 V 830 H 750" marker-end="url(#inherit)"/>
+<path class="inherit" d="M 1860 498 H 1880 V 830 H 1170" marker-end="url(#inherit)"/>
+<path class="edge" d="M 535 348 H 375" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="455" y="302" text-anchor="middle">narratia:realisesTemplate</text>
+<path class="edge" d="M 795 348 H 1030" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="913" y="302" text-anchor="middle">narratia:hasNarrativeUnit</text>
+<path class="edge" d="M 1335 348 H 1510" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1422" y="302" text-anchor="middle">narratia:depictsStoryEvent</text>
+<path class="edge" d="M 565 381 V 458 H 220 V 495" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="393" y="450" text-anchor="middle">nont:hasNarration</text>
+<path class="edge" d="M 545 381 V 410 H 30 V 733 H 65" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="270" y="402" text-anchor="middle">narratia:hasPerspective</text>
+<path class="edge" d="M 990 623 H 1150" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1070" y="580" text-anchor="middle">narratia:hasScene</text>
+<path class="edge" d="M 1340 623 H 1520" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1430" y="580" text-anchor="middle">narratia:hasStoryBeat</text>
+<path class="edge" d="M 1270 381 V 425 H 1675 V 465" marker-end="url(#arrow)"/>
+<text class="edgeLabel" x="1470" y="414" text-anchor="middle">narratia:hasNarrativeFunction</text>
+<rect x="770" y="112" width="420" height="76" rx="15" fill="#e9f6ec" stroke="#5a9875" stroke-width="2.2"/>
+<text class="class" x="980.0" y="146.0" text-anchor="middle">crm:E73_Information_Object</text>
+<text class="eq" x="980.0" y="170.0" text-anchor="middle">= nont:Information_Object</text>
+<rect x="1450" y="112" width="400" height="76" rx="15" fill="#e9f6ec" stroke="#5a9875" stroke-width="2.2"/>
+<text class="class" x="1650.0" y="146.0" text-anchor="middle">crm:E89_Propositional_Object</text>
+<text class="eq" x="1650.0" y="170.0" text-anchor="middle">= nont:Propositional_Object</text>
+<rect x="65" y="315" width="310" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="220.0" y="356.0" text-anchor="middle">narratia:NarrativeTemplate</text>
+<rect x="535" y="315" width="260" height="66" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/>
+<text class="class" x="665.0" y="356.0" text-anchor="middle">nont:Narrative</text>
+<rect x="1030" y="315" width="305" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="1182.5" y="356.0" text-anchor="middle">narratia:NarrativeUnit</text>
+<rect x="1510" y="315" width="305" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="1662.5" y="356.0" text-anchor="middle">narratia:StoryEvent</text>
+<rect x="65" y="495" width="310" height="66" rx="15" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2.2"/>
+<text class="class" x="220.0" y="536.0" text-anchor="middle">nont:Narration</text>
+<rect x="480" y="495" width="340" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="650.0" y="536.0" text-anchor="middle">narratia:InteractiveNarrative</text>
+<rect x="800" y="590" width="190" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="895.0" y="631.0" text-anchor="middle">narratia:Act</text>
+<rect x="1150" y="590" width="190" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="1245.0" y="631.0" text-anchor="middle">narratia:Scene</text>
+<rect x="1520" y="590" width="250" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="1645.0" y="631.0" text-anchor="middle">narratia:StoryBeat</text>
+<rect x="65" y="700" width="350" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="240.0" y="741.0" text-anchor="middle">narratia:NarrativePerspective</text>
+<rect x="1490" y="465" width="370" height="66" rx="15" fill="#fff0df" stroke="#b67436" stroke-width="2.2"/>
+<text class="class" x="1675.0" y="506.0" text-anchor="middle">narratia:NarrativeFunction</text>
+<rect x="750" y="795" width="420" height="70" rx="15" fill="#e9f6ec" stroke="#5a9875" stroke-width="2.2"/>
+<text class="class" x="960.0" y="826.0" text-anchor="middle">crm:E55_Type</text>
+<text class="eq" x="960.0" y="850.0" text-anchor="middle">= nont:Type</text>
+<line x1="30" y1="888" x2="1870" y2="888" stroke="#d6e0e8" stroke-width="1.5"/>
+<rect x="40" y="908" width="30" height="22" rx="5" fill="#fff0df" stroke="#b67436" stroke-width="2"/><text class="note" x="83" y="925">NARRATIA</text>
+<rect x="245" y="908" width="30" height="22" rx="5" fill="#e9f2ff" stroke="#3e74a8" stroke-width="2"/><text class="note" x="288" y="925">Narrative Ontology</text>
+<rect x="520" y="908" width="30" height="22" rx="5" fill="#e9f6ec" stroke="#5a9875" stroke-width="2"/><text class="note" x="563" y="925">CIDOC CRM</text>
+<path class="edge" d="M 740 919 H 800" marker-end="url(#arrow)"/>
+<text class="note" x="812" y="925">Object property</text>
+<path class="inherit" d="M 1015 919 H 1075" marker-end="url(#inherit)"/>
+<text class="note" x="1088" y="925">rdfs:subClassOf</text>
+<text class="note" x="40" y="965" font-weight="600">Scope:</text><text class="note" x="105" y="965">Representative valid property usages, not an exhaustive domain/range diagram. Some properties retain wider domains in OWL.</text>
+<text class="note" x="40" y="993">Both hasScene and hasStoryBeat are subproperties of hasNarrativeUnit. Act and Scene exemplify nested composition; they are not exclusive domains.</text>
+</svg>
